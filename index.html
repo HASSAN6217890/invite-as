@@ -52,7 +52,7 @@ button{cursor:pointer}
 #stage.open #openBtn{opacity:0;pointer-events:none}
 #down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .5s 2.2s;color:var(--wine);text-decoration:none;font-size:17px;background:light-dark(#fff8,#0004);padding:8px 18px;border-radius:30px}
 :root[data-theme=dark] #down,:root:not([data-theme=light]) #down{color:light-dark(var(--wine),#f0c9cf)}
-#stage.open #down{opacity:1}
+#down{pointer-events:none}#stage.open #down{opacity:1;pointer-events:auto}
 .pearl{position:fixed;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#e8ddd0 60%,#cbbfae);pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translateY(105vh) rotate(200deg);opacity:.2}}
 </style>
