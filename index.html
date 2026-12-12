@@ -165,7 +165,7 @@ textarea{min-height:96px;resize:vertical}
       <a class="btn" id="cal" target="_blank" rel="noopener">أضيفي الموعد للتقويم</a>
     </div>
   </div>
-  <p class="note" style="text-align:center">نسخة تجريبية — أرقام واتساب لم تُضبط بعد، فيسألكِ واتساب لمن تُرسلين.</p>
+  <p class="note" id="noNum" style="text-align:center;display:none">لم يُحدَّد رقم المُرسِل في هذا الرابط، فسيسألكِ واتساب لمن تُرسلين.</p>
 </section>
 
 <style>
@@ -179,6 +179,10 @@ textarea{min-height:96px;resize:vertical}
 <section id="host">
   <h1>لوحة إرسال الدعوات</h1>
   <p class="sub" style="color:var(--soft)">اكتب الأسماء، اسمٌ في كل سطر، فيطلع لكل مدعوّة رابطها الخاص ورسالة واتساب جاهزة.</p>
+  <label for="me" style="display:block;font-weight:700;margin:14px 0 6px">رقم واتساب المُرسِلة (تصل الردود إليه)</label>
+  <input type="text" id="me" inputmode="tel" dir="ltr" placeholder="مثال: 963 9xx xxx xxx">
+  <p class="note" style="margin:6px 0 14px">كلُّ من تُرسل الدعوات تكتب رقمها هنا قبل الإرسال، فتعود ردود الحضور والدعوات إلى رقمها نفسه. لا يُحفظ الرقم في الموقع، بل يُضاف إلى رابط الدعوة فقط.</p>
+  <label for="names" style="display:block;font-weight:700;margin:0 0 6px">أسماء المدعوّات</label>
   <textarea id="names">أم أحمد
 خالتي أم محمود
 الحاجة أم خالد</textarea>
@@ -189,7 +193,8 @@ textarea{min-height:96px;resize:vertical}
 <script>
 {
 const BASE="https://hassan6217890.github.io/invite-as/";
-const MOM="", GIRLS="";
+let SENDER="";
+const norm=v=>{v=(v||"").replace(/\D/g,"");if(v.startsWith("00"))v=v.slice(2);else if(v.startsWith("0"))v="963"+v.slice(1);return v};
 const $=id=>document.getElementById(id);
 const enc=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
 const dec=h=>{try{if(!/^[0-9a-f]+$/.test(h)||h.length%2)return'';return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))}catch(e){return''}};
@@ -203,7 +208,8 @@ function route(){
   $('host').style.display=isHost?'block':'none';
   $('stage').style.display=isHost?'none':'';
   if(isHost){renderHost();return}
-  if(h.startsWith('g-'))name=dec(h.slice(2));
+  if(h.startsWith('g-')){const pr=h.slice(2).split('-');name=dec(pr[0]);SENDER=norm(pr[1]||'')}
+  $('noNum').style.display=SENDER?'none':'block';
   const shown=name||'ضيفتنا الكريمة';
   $('toName').textContent=shown;$('cardName').textContent=shown;
   updateLinks();
@@ -257,9 +263,9 @@ function updateLinks(){
   const r=going===false
     ?`${hi}${who?'أنا '+who+'، ':''}أعتذر عن حضور حفل عقد قران عُبادة وسَنا، وأسأل الله لهما التوفيق والبركة.`
     :`${hi}${who?'أنا '+who+'، ':''}بإذن الله سأحضر حفل عقد قران عُبادة وسَنا${cnt?'، ومعي '+cnt+' '+(cnt==1?'مرافقة':'مرافقات'):''}. مبارك لكم 🤍`;
-  $('sendRsvp').href=wa(MOM,r);
+  $('sendRsvp').href=wa(SENDER,r);
   const d=$('dua').value.trim();
-  $('sendDua').href=wa(GIRLS,`${hi}دعوة لعُبادة وسَنا${who?' من '+who:''}:\n«${d||'…'}»`);
+  $('sendDua').href=wa(SENDER,`${hi}دعوة لعُبادة وسَنا${who?' من '+who:''}:\n«${d||'…'}»`);
   $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('صالة سوار الذهب');
   $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('عقد قران عُبادة وسَنا')+'&dates=20261219/20261220&details='+encodeURIComponent('بعد المغرب')+'&location='+encodeURIComponent('صالة سوار الذهب');
 }
@@ -268,12 +274,15 @@ function renderHost(){
   const ns=$('names').value.split('\n').map(s=>s.trim()).filter(Boolean);
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('list').innerHTML=ns.map((n,i)=>{
-    const link=BASE+'#g-'+enc(n);
+    const me=norm($('me').value);
+    const link=BASE+'#g-'+enc(n)+(me?'-'+me:'');
     const msg=`${hi}الغالية ${n}، يسعدنا دعوتكِ لحضور حفل عقد قران عُبادة وسَنا، يوم السبت 2026/12/19 بعد المغرب.\nافتحي دعوتكِ من هنا:\n${link}`;
     return `<div class="g"><b>${esc(n)}</b><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">معاينة</a><a class="btn main" href="${esc(wa('',msg))}" target="_blank" rel="noopener">إرسال واتساب</a></div>`}).join('');
 }
 $('names').addEventListener('input',renderHost);
-addEventListener('hashchange',()=>{name='';route()});
+try{$('me').value=localStorage.getItem('inv_me')||''}catch(e){}
+$('me').addEventListener('input',()=>{try{localStorage.setItem('inv_me',$('me').value)}catch(e){}renderHost()});
+addEventListener('hashchange',()=>{name='';SENDER='';route()});
 route();
 }
 </script>
