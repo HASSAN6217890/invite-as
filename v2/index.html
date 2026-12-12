@@ -66,9 +66,9 @@ main.show{opacity:1;transform:none}
 .host small{display:block;font-family:Amiri,serif;font-weight:400;font-size:15px;color:var(--soft)}
 .amp{color:var(--rose);margin:4px 0;font-size:20px}
 .lead{margin:16px 0 0}
-.names{display:block;width:100%;max-width:400px;height:auto;margin:10px auto 4px;clip-path:inset(0 0 0 100%)}
-main.show .names{animation:write 2s .9s ease-in-out forwards}
-@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.names{display:block;width:100%;max-width:400px;height:auto;margin:10px auto 4px}
+main.show .names{animation:write 2s .9s ease-in-out both}
+@keyframes write{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 .date{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px auto 10px;color:var(--deep)}
 .date .s{border-block:1px solid #e3bfc0;padding:4px 10px;min-width:84px;font-size:18px}
 .date .d{font-family:system-ui,sans-serif;font-size:46px;font-weight:300;line-height:1;color:var(--rose)}
