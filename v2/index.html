@@ -26,10 +26,10 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 #intro.gone{opacity:0;visibility:hidden}
 #intro .to{margin:0;color:var(--soft);font-size:17px}
 #intro .nm{display:block;font-family:Ruqaa,serif;font-size:clamp(30px,9vw,44px);color:var(--deep);line-height:1.3;margin-bottom:4px}
-#bud{width:min(62vw,250px);height:auto;display:block;margin:10px auto 6px;cursor:pointer;filter:drop-shadow(0 14px 18px #c97b8440);-webkit-tap-highlight-color:transparent}
+#bud{width:min(70vw,290px);height:auto;display:block;margin:10px auto 6px;cursor:pointer;filter:drop-shadow(0 14px 18px #c97b8440);-webkit-tap-highlight-color:transparent}
 #bud .p{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,1.4,.5,1)}
-#bud .r1 .p{transform:scale(.55) rotate(0)}
-#bud .r2 .p{transform:scale(.4)}
+#bud .r1 .p{transform:scale(.38)}
+#bud .r2 .p{transform:scale(.32)}
 #bud .r3 .p{transform:scale(.3)}
 #bud.open .p{transform:none}
 #bud .r2 .p{transition-delay:.15s}#bud .r1 .p{transition-delay:.3s}
@@ -187,7 +187,7 @@ function rose(cx,cy,s,c1,c2,id,rings){
 }
 const leaf=(x,y,a,s)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0 C 10 -12 34 -12 46 0 C 34 12 10 12 0 0Z" fill="#8fae93"/><path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M2 0 L 42 0" stroke="#6f8f75" stroke-width="1"/>`;
 
-$('bud').innerHTML=`<path class="stem" d="M100 120 C 98 160 104 190 100 228" stroke="#7f9c84" stroke-width="5" fill="none" stroke-linecap="round"/>${leaf(101,175,-35,1.1)}${leaf(99,195,200,1)}`+rose(100,95,1.35,'#e7a3ab','#b8566a','gb');
+$('bud').innerHTML=`<path class="stem" d="M100 130 C 98 160 104 190 100 228" stroke="#7f9c84" stroke-width="5" fill="none" stroke-linecap="round"/>${leaf(101,175,-35,1.1)}${leaf(99,195,200,1)}`+rose(100,92,1.75,'#e7a3ab','#b8566a','gb');
 
 $('wreath').innerHTML=
   leaf(90,70,-150,1.3)+leaf(430,70,-30,1.3)+leaf(150,30,-120,1)+leaf(370,30,-60,1)+leaf(60,120,-170,1)+leaf(460,120,-10,1)+leaf(210,18,-100,.8)+leaf(310,18,-80,.8)+
